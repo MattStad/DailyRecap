@@ -154,7 +154,7 @@ const Index = () => {
       </div>
 
       <div className="px-5 pt-2 empty:hidden">
-        <InstallCard onlyIfReady />
+        <InstallCard hint />
       </div>
 
       {/* Hero card */}
