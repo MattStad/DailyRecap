@@ -1,3 +1,4 @@
+import { toDateString } from '@/lib/store';
 import { useState, useMemo, useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { ArrowLeft, Flame, CalendarCheck, Trophy, Percent, TrendingUp, TrendingDown, Lightbulb, BarChart3, LineChart as LineChartIcon, X } from 'lucide-react';
@@ -43,7 +44,7 @@ const Statistics = () => {
     for (let i = 0; i < 7; i++) {
       const d = new Date(monday);
       d.setDate(monday.getDate() + i);
-      const dateStr = d.toISOString().split('T')[0];
+      const dateStr = toDateString(d);
       if (entries.find(e => e.date === dateStr)) count++;
     }
     const daysElapsed = Math.min(7, dayOfWeek === 0 ? 7 : dayOfWeek);
@@ -418,7 +419,7 @@ function HeatmapCalendar({ t, tQuestion, dateLocale, allQuestions, userQuestions
       for (let d = 0; d < 7; d++) {
         const date = new Date(startDate);
         date.setDate(startDate.getDate() + w * 7 + d);
-        const dateStr = date.toISOString().split('T')[0];
+        const dateStr = toDateString(date);
         const score = entryMap[dateStr];
         const isFuture = date > today;
         const level = isFuture ? -1 : score === undefined ? 0 : score >= 80 ? 4 : score >= 60 ? 3 : score >= 40 ? 2 : 1;

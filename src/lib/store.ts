@@ -6,8 +6,14 @@ const STORAGE_KEYS = {
   customQuestions: 'daily-recap-custom-questions',
 };
 
+// Local calendar day. toISOString() would use UTC and file check-ins after midnight under yesterday.
+export function toDateString(d: Date): string {
+  const pad = (n: number) => String(n).padStart(2, '0');
+  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+}
+
 export function getTodayString(): string {
-  return new Date().toISOString().split('T')[0];
+  return toDateString(new Date());
 }
 
 // User's selected questions
@@ -133,7 +139,7 @@ export function getStreak(): number {
   for (let i = 0; i < 365; i++) {
     const d = new Date(today);
     d.setDate(d.getDate() - i);
-    const dateStr = d.toISOString().split('T')[0];
+    const dateStr = toDateString(d);
     if (dates.has(dateStr)) {
       streak++;
     } else {

@@ -2,7 +2,9 @@ import { useState, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { ArrowLeft, Download, Upload, Globe, Palette, Bell } from 'lucide-react';
 import { useI18n } from '@/lib/i18n';
+import { getTodayString } from '@/lib/store';
 import { getSettings, saveSettings, applyTheme, exportAllData, importAllData, ThemeMode } from '@/lib/settings';
+import InstallCard from '@/components/InstallCard';
 import { useToast } from '@/hooks/use-toast';
 
 const Settings = () => {
@@ -26,7 +28,7 @@ const Settings = () => {
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `daily-recap-backup-${new Date().toISOString().split('T')[0]}.json`;
+    a.download = `daily-recap-backup-${getTodayString()}.json`;
     a.click();
     URL.revokeObjectURL(url);
   };
@@ -70,6 +72,8 @@ const Settings = () => {
       </div>
 
       <div className="px-5 space-y-4 pb-8">
+        <InstallCard />
+
         {/* Language */}
         <div className="bg-card rounded-2xl shadow-card p-4">
           <div className="flex items-center gap-3 mb-3">

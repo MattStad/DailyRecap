@@ -1,7 +1,8 @@
 import { useEffect, useState, useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { BarChart3, Settings, Check, Flame, ListChecks, X, Lightbulb, TrendingUp, Calendar } from 'lucide-react';
-import { getUserQuestions, getDayEntry, getTodayString, getCustomQuestions, getStreak, getTotalCheckIns, getAllEntries, getBestStreak } from '@/lib/store';
+import InstallCard from '@/components/InstallCard';
+import { getUserQuestions, getDayEntry, getTodayString, toDateString, getCustomQuestions, getStreak, getTotalCheckIns, getAllEntries, getBestStreak } from '@/lib/store';
 import { PREDEFINED_QUESTIONS, Question } from '@/lib/questions';
 import { useI18n } from '@/lib/i18n';
 
@@ -39,7 +40,7 @@ const Index = () => {
     for (let i = 0; i < 7; i++) {
       const d = new Date(monday);
       d.setDate(monday.getDate() + i);
-      const dateStr = d.toISOString().split('T')[0];
+      const dateStr = toDateString(d);
       const isToday = dateStr === getTodayString();
       const isPast = d < today && !isToday;
       week.push({
@@ -110,7 +111,7 @@ const Index = () => {
     const todayStr = getTodayString();
     const yesterday = new Date();
     yesterday.setDate(yesterday.getDate() - 1);
-    const yesterdayStr = yesterday.toISOString().split('T')[0];
+    const yesterdayStr = toDateString(yesterday);
 
     return entries.map(e => {
       let label: string;
@@ -150,6 +151,10 @@ const Index = () => {
             <Settings className="w-5 h-5 text-muted-foreground" />
           </button>
         </div>
+      </div>
+
+      <div className="px-5 pt-2 empty:hidden">
+        <InstallCard onlyIfReady />
       </div>
 
       {/* Hero card */}
