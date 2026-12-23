@@ -1,4 +1,9 @@
 # DailyRecap ✅🗓️
+
+**[Open the app](https://daily-recap-app-9380c071.vercel.app)** – works in the browser and can be installed on your phone (Android: "Install now", iPhone: Share → Add to Home Screen).
+
+More projects: [matsta.at](https://matsta.at)
+
 DailyRecap is a fast daily check-in app (1–2 minutes) to track habits and reflect on your day — built with a modern React + Vite stack.
 
 ## ✨ Idea
